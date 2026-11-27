@@ -76,46 +76,51 @@
     /* Top Header */
     .top-header {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      padding: 22px 0 16px;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 16px 0 14px;
       border-bottom: 1px solid var(--border-subtle);
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(246, 242, 251, 0.92);
+      z-index: 600;
+      background: rgba(246, 242, 251, 0.96);
       backdrop-filter: blur(12px);
     }
 
     .brand-title {
       font-family: var(--serif);
-      font-size: 27px;
+      font-size: clamp(20px, 5.2vw, 27px);
       font-weight: 500;
       color: var(--accent);
       letter-spacing: -0.01em;
       display: flex;
       align-items: baseline;
-      gap: 8px;
+      gap: 6px;
+      min-width: 0;
     }
 
     .brand-title .thai-script {
       font-family: var(--sans);
       font-weight: 600;
-      font-size: 23px;
+      font-size: clamp(18px, 4.8vw, 23px);
       color: var(--accent);
     }
 
     .header-right {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .header-date {
-      font-size: 13.5px;
+      font-size: clamp(11.5px, 3.2vw, 13.5px);
       color: var(--ink-secondary);
-      font-weight: 400;
+      font-weight: 500;
       letter-spacing: 0.01em;
+      white-space: nowrap;
     }
 
     .menu-btn {
@@ -857,10 +862,13 @@
     .spotlight-visual {
       position: relative;
       width: 100%;
-      height: 210px;
-      background: #efe8f8;
+      min-height: 220px;
+      background: linear-gradient(135deg, #efe8f8 0%, #e3d5f5 100%);
       overflow: hidden;
       border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .spotlight-visual svg {
@@ -870,22 +878,22 @@
     }
 
     .spotlight-badge-overlay {
-      position: absolute;
-      top: 14px;
-      left: 14px;
+      position: relative;
+      z-index: 4;
+      padding: 12px 14px 4px;
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .spotlight-tag {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       color: var(--ink);
       font-size: 12px;
       font-weight: 600;
-      padding: 4px 12px;
+      padding: 4px 11px;
       border-radius: var(--radius-pill);
     }
 
@@ -896,16 +904,7 @@
     }
 
     .spotlight-caption {
-      position: absolute;
-      bottom: 10px;
-      right: 14px;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(6px);
-      padding: 3px 10px;
-      border-radius: 6px;
-      font-size: 11.5px;
-      color: var(--ink-secondary);
-      border: 1px solid var(--border);
+      display: none;
     }
 
     .spotlight-body {
@@ -1006,31 +1005,33 @@
 
     /* Real Photo Support & Upload Controls */
     .real-photo-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      z-index: 1;
     }
 
     .photo-toolbar {
-      position: absolute;
-      bottom: 10px;
-      left: 14px;
+      position: relative;
       z-index: 5;
+      padding: 6px 14px 12px;
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
     }
 
     .photo-upload-btn {
-      background: rgba(139, 92, 246, 0.92);
+      background: rgba(139, 92, 246, 0.94);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.5);
       color: #ffffff;
       font-family: var(--sans);
       font-size: 12px;
       font-weight: 600;
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: var(--radius-pill);
       cursor: pointer;
       display: inline-flex;
@@ -1045,16 +1046,17 @@
     }
 
     .photo-placeholder-box {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      height: 100%;
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 16px;
+      gap: 6px;
+      padding: 8px 16px;
       text-align: center;
-      background: linear-gradient(135deg, #efe8f8 0%, #e3d5f5 100%);
       color: var(--ink-secondary);
     }
 
@@ -1062,12 +1064,14 @@
       font-size: 14px;
       font-weight: 600;
       color: var(--ink);
+      line-height: 1.35;
     }
 
     .photo-placeholder-sub {
       font-size: 12px;
       color: var(--ink-muted);
-      max-width: 360px;
+      max-width: 340px;
+      line-height: 1.4;
     }
 
     /* iPhone & Mobile Safari Responsive Optimizations (iPhone SE, 13/14/15/16, Pro Max) */
@@ -2124,11 +2128,11 @@
 
       card.innerHTML = `
         <div class="spotlight-visual">
-          ${visualHtml}
           <div class="spotlight-badge-overlay">
             <span class="spotlight-tag tag-accent">⏱️ ${stop.stayMinutes || stop.duration}</span>
             <span class="spotlight-tag">${stop.meta[0] || ""}</span>
           </div>
+          ${visualHtml}
           <div class="photo-toolbar">
             <label class="photo-upload-btn">
               📷 อัปโหลดรูปภาพจริง
@@ -2139,7 +2143,6 @@
             </button>
             ${hasCustom ? `<button class="photo-upload-btn" type="button" onclick="saveCustomPhoto(${stop.id}, null)">✕ ลบรูป</button>` : ""}
           </div>
-          <div class="spotlight-caption">ภาพถ่ายสถานที่จริง · ${stop.title}</div>
         </div>
         <div id="url-input-row-${stop.id}" style="display:none; padding: 10px 18px; background: var(--surface-elevated); border-bottom: 1px solid var(--border-subtle); gap: 8px; align-items: center;">
           <input type="url" id="url-field-${stop.id}" placeholder="วางลิงก์รูปภาพจริง (https://... .jpg / .png)" style="flex:1; background: var(--bg); color: var(--ink); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; font-family: var(--sans); font-size: 13px;">
