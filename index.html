@@ -2,7 +2,10 @@
 <html lang="th">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#f6f2fb">
   <title>สระบุรี Saraburi · Sat 28 Day Trip</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1065,6 +1068,204 @@
       font-size: 12px;
       color: var(--ink-muted);
       max-width: 360px;
+    }
+
+    /* iPhone & Mobile Safari Responsive Optimizations (iPhone SE, 13/14/15/16, Pro Max) */
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100dvh;
+    }
+
+    .app-shell {
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+      padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    }
+
+    .top-header {
+      padding-top: max(14px, env(safe-area-inset-top));
+    }
+
+    .pill-nav {
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+    }
+
+    .nav-pill {
+      scroll-snap-align: start;
+    }
+
+    /* Prevent iOS Safari auto-zoom when focusing inputs (requires >= 16px) */
+    input[type="url"],
+    input[type="text"] {
+      font-size: 16px !important;
+    }
+
+    @media (max-width: 480px) {
+      .brand-title {
+        font-size: 22px;
+        gap: 6px;
+      }
+
+      .brand-title .thai-script {
+        font-size: 20px;
+      }
+
+      .header-right {
+        gap: 8px;
+      }
+
+      .header-date {
+        font-size: 12px;
+      }
+
+      .menu-btn {
+        width: 38px;
+        height: 38px;
+      }
+
+      .pill-nav {
+        padding: 12px 0;
+        gap: 8px;
+        margin: 0 -16px;
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .nav-pill {
+        padding: 8px 14px;
+        min-width: 92px;
+      }
+
+      .nav-pill .pill-sub {
+        font-size: 11px;
+      }
+
+      .nav-pill .pill-main {
+        font-size: 13.5px;
+      }
+
+      .day-hero {
+        padding: 16px 0 14px;
+      }
+
+      .day-title {
+        font-size: 31px;
+        margin-bottom: 8px;
+      }
+
+      .day-summary {
+        font-size: 15px;
+        line-height: 1.5;
+        margin-bottom: 12px;
+      }
+
+      .base-chip {
+        font-size: 12.5px;
+        padding: 6px 11px;
+        line-height: 1.4;
+      }
+
+      .weather-row {
+        gap: 8px;
+      }
+
+      .weather-text {
+        font-size: 13px;
+      }
+
+      .map-viewport {
+        height: 270px;
+      }
+
+      .map-footer {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .open-route-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 14px;
+        font-size: 14px;
+      }
+
+      .section-card {
+        padding: 16px 14px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 42px 28px 1fr;
+        gap: 8px;
+        padding-bottom: 20px;
+      }
+
+      .timeline-item:not(:last-child)::after {
+        left: 55px;
+      }
+
+      .t-time {
+        font-size: 13px;
+      }
+
+      .t-title {
+        font-size: 15.5px;
+      }
+
+      .t-duration {
+        font-size: 12.5px;
+      }
+
+      .t-desc {
+        font-size: 14px;
+      }
+
+      .t-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 7px;
+      }
+
+      .t-actions .action-pill {
+        justify-content: center;
+        padding: 8px 12px;
+        font-size: 13px;
+        text-align: center;
+      }
+
+      .spotlight-visual {
+        height: 185px;
+      }
+
+      .spotlight-caption {
+        display: none;
+      }
+
+      .photo-toolbar {
+        left: 10px;
+        right: 10px;
+        bottom: 8px;
+      }
+
+      .spotlight-body {
+        padding: 14px;
+      }
+
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .modal-panel {
+        max-height: 86dvh;
+        overflow-y: auto;
+        border-radius: 22px 22px 0 0;
+        padding: 20px 16px calc(22px + env(safe-area-inset-bottom));
+      }
     }
   </style>
 <style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
